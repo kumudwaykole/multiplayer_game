@@ -27,6 +27,11 @@ To play, open the link in three separate browsers (or private windows), create a
 - `docker compose down -v` also **deletes** the database volume.
 - LAN play: `WEB_BIND=0.0.0.0 ALLOWED_ORIGINS=http://<your-ip>:8080 docker compose up --build`
 
+## Deploy on Render
+
+See [the Render deployment guide](docs/render.md) for the frontend proxy,
+backend environment variables, and checks for both services.
+
 ## Develop (one command)
 
 Prerequisites: Node.js 20.19+ (24 LTS recommended), pnpm 10 (`corepack enable`), Docker running.

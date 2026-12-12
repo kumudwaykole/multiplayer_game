@@ -18,7 +18,10 @@ RUN pnpm --filter web run build
 
 # Static files behind Nginx, running as a non-root user on port 8080.
 FROM nginxinc/nginx-unprivileged:1.30.5-alpine AS runtime
-COPY apps/web/nginx.conf /etc/nginx/conf.d/default.conf
+# The image's entrypoint substitutes BACKEND_URL in the template at startup.
+# Keep the Compose default; Render can override this with its backend URL.
+ENV BACKEND_URL=http://server:3000
+COPY apps/web/nginx.conf /etc/nginx/templates/default.conf.template
 COPY apps/web/security-headers.conf /etc/nginx/snippets/security-headers.conf
 COPY --from=build /repo/apps/web/dist /usr/share/nginx/html
 EXPOSE 8080
